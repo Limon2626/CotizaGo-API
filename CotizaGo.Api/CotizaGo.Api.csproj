@@ -19,7 +19,6 @@
 
 	<!-- Carpetas del proyecto API -->
 	<ItemGroup>
-		<Folder Include="Controllers\" />
 		<Folder Include="Extensions\" />
 		<Folder Include="Middleware\" />
 	</ItemGroup>
