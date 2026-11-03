@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\CotizaGo.Domain\CotizaGo.Domain.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- DTOs -->
+		<Folder Include="DTOs\Auth\" />
+		<Folder Include="DTOs\Productos\" />
+		<Folder Include="DTOs\Categorias\" />
+		<Folder Include="DTOs\Marcas\" />
+		<Folder Include="DTOs\Ferreterias\" />
+		<Folder Include="DTOs\Sucursales\" />
+		<Folder Include="DTOs\Comparaciones\" />
+		<Folder Include="DTOs\Cotizaciones\" />
+		<Folder Include="DTOs\Usuarios\" />
+
+		<!-- Interfaces -->
+		<Folder Include="Interfaces\Repositories\" />
+		<Folder Include="Interfaces\Services\" />
+
+		<!-- Lógica de aplicación -->
+		<Folder Include="Services\" />
+		<Folder Include="Validators\" />
+		<Folder Include="Common\" />
+	</ItemGroup>
+
+</Project>

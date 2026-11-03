@@ -1,0 +1,61 @@
+
+# ==========================================
+# COTIZAGO API - GITIGNORE
+# ASP.NET Core / .NET 10 / Visual Studio
+# ==========================================
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Compilacion .NET
+**/bin/
+**/obj/
+[Dd]ebug/
+[Rr]elease/
+
+# Archivos temporales
+*.tmp
+*.temp
+*.log
+*.cache
+*~
+
+# Editores
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Pruebas y cobertura
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.*.local.json
+**/appsettings.*.local.*.json
+
+# Archivos locales de bases de datos
+*.mdf
+*.ldf
+
+# Paquetes NuGet generados
+*.nupkg
+*.snupkg
+packages/
+
+# Publicaciones
+publish/
+artifacts/

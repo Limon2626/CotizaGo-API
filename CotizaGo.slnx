@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CotizaGo.Api/CotizaGo.Api.csproj" />
+  <Project Path="CotizaGo.Application/CotizaGo.Application.csproj" />
+  <Project Path="CotizaGo.Domain/CotizaGo.Domain.csproj" />
+  <Project Path="CotizaGo.Infrastructure/CotizaGo.Infrastructure.csproj" />
+</Solution>

@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\CotizaGo.Application\CotizaGo.Application.csproj" />
+		<ProjectReference Include="..\CotizaGo.Domain\CotizaGo.Domain.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Persistence\" />
+		<Folder Include="Persistence\Configurations\" />
+		<Folder Include="Persistence\Repositories\" />
+		<Folder Include="Identity\" />
+		<Folder Include="Services\" />
+		<Folder Include="DependencyInjection\" />
+	</ItemGroup>
+
+</Project>

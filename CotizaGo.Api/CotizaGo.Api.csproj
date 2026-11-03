@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<!-- Paquetes NuGet -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+	</ItemGroup>
+
+	<!-- Referencias de Clean Architecture -->
+	<ItemGroup>
+		<ProjectReference Include="..\CotizaGo.Application\CotizaGo.Application.csproj" />
+		<ProjectReference Include="..\CotizaGo.Infrastructure\CotizaGo.Infrastructure.csproj" />
+	</ItemGroup>
+
+	<!-- Carpetas del proyecto API -->
+	<ItemGroup>
+		<Folder Include="Controllers\" />
+		<Folder Include="Extensions\" />
+		<Folder Include="Middleware\" />
+	</ItemGroup>
+
+</Project>
