@@ -4,11 +4,13 @@
 		<TargetFramework>net10.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
+        <UserSecretsId>CotizaGo.Api-Development</UserSecretsId>
 	</PropertyGroup>
 
 	<!-- Paquetes NuGet -->
 	<ItemGroup>
 		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
 	</ItemGroup>
 
 	<!-- Referencias de Clean Architecture -->
