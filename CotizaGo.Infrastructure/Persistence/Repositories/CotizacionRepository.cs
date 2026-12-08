@@ -25,6 +25,7 @@ public class CotizacionRepository(CotizaGoDbContext db) : ICotizacionRepository
         await tx.CommitAsync(ct);
         return new CotizacionDto(cot.IdCotizacion,cot.Fecha,resultado,resultado.Sum(p=>p.Cantidad*p.PrecioUnitario));
     }
+    public Task<CotizacionDto> ActualizarAsync(int usuarioId,int id,IReadOnlyList<PartidaSolicitudDto> partidas,CancellationToken ct)=>throw new NotSupportedException("Edición disponible en Firestore.");
     public async Task<IReadOnlyList<CotizacionDto>> ListarAsync(int usuarioId,CancellationToken ct)
     {
         var cotizaciones=await db.Cotizaciones.AsNoTracking().Where(c=>c.IdUsuario==usuarioId).OrderByDescending(c=>c.Fecha).ToListAsync(ct);
