@@ -1,3 +1,4 @@
+using CotizaGo.Infrastructure.Firebase;
 using System.Security.Claims;
 using System.Text;
 using CotizaGo.Api.Middleware;
@@ -38,6 +39,10 @@ builder.Services.AddCors(options => options.AddPolicy("AngularDevelopment", poli
     policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
+if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Firebase:SeedDemo"))
+{
+    await new FirestoreSeeder(app.Services.GetRequiredService<FirestoreContext>()).SeedAsync();
+}
 app.UseExceptionHandler();
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 app.UseHttpsRedirection();
