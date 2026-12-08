@@ -44,7 +44,12 @@ if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Firebas
     await new FirestoreSeeder(app.Services.GetRequiredService<FirestoreContext>()).SeedAsync();
 }
 app.UseExceptionHandler();
-if (app.Environment.IsDevelopment()) app.MapOpenApi();
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "CotizaGo API v1"));
+    app.MapGet("/", () => Results.Redirect("/swagger/index.html")).ExcludeFromDescription();
+}
 app.UseHttpsRedirection();
 if (app.Environment.IsDevelopment()) app.UseCors("AngularDevelopment");
 app.UseAuthentication();
