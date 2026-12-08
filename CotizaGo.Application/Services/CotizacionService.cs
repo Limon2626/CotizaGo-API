@@ -13,6 +13,12 @@ public class CotizacionService(ICotizacionRepository repo)
         // El repositorio debe resolver los precios vigentes y guardar de forma atómica.
         return repo.CrearAsync(usuarioId, solicitud.Partidas, ct);
     }
+    public Task<CotizacionDto> ActualizarAsync(int usuarioId,int id,CrearCotizacionDto solicitud,CancellationToken ct)
+    {
+        if(usuarioId<=0)throw new CredencialesException();
+        if(solicitud.Partidas is null || solicitud.Partidas.Count is <1 or >100 || solicitud.Partidas.Any(p=>p is null || p.IdProducto<=0 || p.IdSucursal<=0 || p.Cantidad is <1 or >100000))throw new NegocioException("Partidas inválidas.");
+        return repo.ActualizarAsync(usuarioId,id,solicitud.Partidas,ct);
+    }
     public Task<IReadOnlyList<CotizacionDto>> ListarAsync(int usuarioId, CancellationToken ct) => repo.ListarAsync(usuarioId, ct);
     public async Task EliminarAsync(int usuarioId, int id, CancellationToken ct)
     {
