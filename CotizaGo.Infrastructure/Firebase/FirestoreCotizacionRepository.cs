@@ -6,7 +6,11 @@ using static CotizaGo.Infrastructure.Firebase.FirestoreContext;
 namespace CotizaGo.Infrastructure.Firebase;
 public class FirestoreCotizacionRepository(FirestoreContext ctx):ICotizacionRepository
 {
-    public Task<CotizacionDto> CrearAsync(int usuarioId,IReadOnlyList<PartidaSolicitudDto> partidas,CancellationToken ct)=>ctx.Db.RunTransactionAsync(async tx=>{
+    public Task<CotizacionDto> CrearAsync(int usuarioId,IReadOnlyList<PartidaSolicitudDto> partidas,CancellationToken ct)=>Guardar(usuarioId,null,partidas,ct);
+    public Task<CotizacionDto> ActualizarAsync(int usuarioId,int id,IReadOnlyList<PartidaSolicitudDto> partidas,CancellationToken ct)=>Guardar(usuarioId,id,partidas,ct);
+    private Task<CotizacionDto> Guardar(int usuarioId,int? existente,IReadOnlyList<PartidaSolicitudDto> partidas,CancellationToken ct)=>ctx.Db.RunTransactionAsync(async tx=>{
+        DocumentSnapshot? anterior=null;
+        if(existente.HasValue){anterior=await tx.GetSnapshotAsync(ctx.Document("cotizaciones",existente.Value),ct);if(!anterior.Exists||Int(anterior,"idUsuario")!=usuarioId)throw new NoEncontradoException("Cotización no encontrada.");}
         var user=await tx.GetSnapshotAsync(ctx.Document("usuarios",usuarioId),ct);
         if(!user.Exists||!user.GetValue<bool>("activo"))throw new CredencialesException();
         var lines=new List<PartidaDto>();
@@ -26,9 +30,9 @@ public class FirestoreCotizacionRepository(FirestoreContext ctx):ICotizacionRepo
             lines.Add(line);
             data.Add(new(){{"idProducto",p.IdProducto},{"idSucursal",p.IdSucursal},{"nombre",line.Nombre},{"ferreteria",line.Ferreteria},{"cantidad",p.Cantidad},{"precioCentavos",cents}});
         }
-        var id=await NextId(tx,ctx.Collection("contadores").Document("cotizaciones"),ct);
-        var fecha=DateTime.UtcNow;
-        tx.Create(ctx.Document("cotizaciones",id),new Dictionary<string,object>{{"id",id},{"idUsuario",usuarioId},{"fecha",Timestamp.FromDateTime(fecha)},{"partidas",data}});
+        var id=existente??await NextId(tx,ctx.Collection("contadores").Document("cotizaciones"),ct);
+        var fecha=anterior is null?DateTime.UtcNow:anterior.GetValue<Timestamp>("fecha").ToDateTime();
+        tx.Set(ctx.Document("cotizaciones",id),new Dictionary<string,object>{{"id",id},{"idUsuario",usuarioId},{"fecha",Timestamp.FromDateTime(fecha)},{"partidas",data}});
         return new CotizacionDto(id,fecha,lines,lines.Sum(l=>l.Cantidad*l.PrecioUnitario));
     },cancellationToken:ct);
     public async Task<IReadOnlyList<CotizacionDto>> ListarAsync(int usuarioId,CancellationToken ct)
